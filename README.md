@@ -5,34 +5,34 @@ SAKHI is a local-first web application built with **FastAPI**, **SQLite**, and *
 ---
 
 ## Project Structure
----
-text
+
+```text
 Sakhi_For_Asha/
 ├── backend/
-│   ├── asha_data.db              # SQLite database (households, pregnancies, children, visits, workers)
-│   ├── backend.py                # Core SQLite & clinical flag/metrics logic
-│   ├── pdf_helper.py             # PDF report generation and formatting
-│   ├── pdf_api_link.py           # PDF reporting API endpoints
-│   └── vacs.json                 # Vaccination schedule reference
+│   ├── asha_data.db          # SQLite database (households, pregnancies, children, visits, workers)
+│   ├── backend.py            # Core SQLite & clinical flag/metrics logic
+│   ├── pdf_helper.py         # PDF report generation and formatting
+│   ├── pdf_api_link.py       # PDF reporting API endpoints
+│   └── vacs.json             # Vaccination schedule reference
 ├── frontend/
-│   ├── index.html                # Single-page application UI (Desktop & Mobile views)
-│   ├── app.js                    # Application controller, i18n (EN/HI/KN), voice & form automation
-│   └── style.css                 # Responsive styling
+│   ├── index.html            # Single-page application UI (Desktop & Mobile views)
+│   ├── app.js                # Application controller, i18n (EN/HI/KN), voice & form automation
+│   └── style.css             # Responsive styling
 ├── src/
-│   ├── api_link.py               # FastAPI server, REST API routes & static frontend serving
-│   ├── prioritization.py         # Deterministic rule-based household prioritization engine
-│   ├── sarvam_service.py         # Sarvam AI STT (saaras:v4), TTS (bulbul:v3), Translate (mayura:v1), Chat (sarvam-105b)
-│   ├── multilingual_nlp.py       # Kannada / Hindi / English script detection & Indic field extraction
-│   ├── voice_form_extractor.py   # Schema-aware voice-to-form field mapping
-│   ├── voice_service.py          # Transcript parsing, date resolution & danger-sign detection
-│   ├── voice_action_service.py   # Action previews & confirmation-gated database updates
-│   └── chatbot_service.py        # Page-aware contextual AI assistant grounded in SQLite & NHM KB
-├── .env                          # Local environment variables (keep private)
-├── .env.example                  # Environment template
-├── run.py                        # Optional startup helper
-├── test_integration.py           # End-to-end integration test suite
+│   ├── api_link.py           # FastAPI server, REST API routes & static frontend serving
+│   ├── prioritization.py     # Deterministic rule-based household prioritization engine
+│   ├── sarvam_service.py     # Sarvam AI STT (saaras:v4), TTS (bulbul:v3), Translate (mayura:v1), Chat (sarvam-105b)
+│   ├── multilingual_nlp.py   # Kannada / Hindi / English script detection & Indic field extraction
+│   ├── voice_form_extractor.py  # Schema-aware voice-to-form field mapping
+│   ├── voice_service.py      # Transcript parsing, date resolution & danger-sign detection
+│   ├── voice_action_service.py  # Action previews & confirmation-gated database updates
+│   └── chatbot_service.py    # Page-aware contextual AI assistant grounded in SQLite & NHM KB
+├── .env                      # Local environment variables (keep private)
+├── .env.example              # Environment template
+├── run.py                    # Optional startup helper
+├── test_integration.py       # End-to-end integration test suite
 └── README.md
----
+```
 
 ## Setup & Running Locally
 
