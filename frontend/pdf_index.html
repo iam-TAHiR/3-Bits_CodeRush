@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#145c4b" />
+  <title>ASHA Sakhi | Reports</title>
+  <link rel="stylesheet" href="pdf_style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div>
+          <div class="brand-name">ASHA Sakhi</div>
+          <div class="brand-subtitle">Reports workspace</div>
+        </div>
+      </div>
+      <nav class="side-nav" aria-label="Report sections">
+        <a class="nav-link active" href="#individual">Individual reports</a>
+        <a class="nav-link" href="#registers">Full registers</a>
+        <a class="nav-link" href="#vaccination">Vaccination reports</a>
+        <a class="nav-link" href="#special">Special reports</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot"></span>
+        <span id="connectionLabel">API connection not checked</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">REPORT CENTER</p>
+          <h1>Generate reports</h1>
+          <p class="page-intro">Choose a report, enter the required details, and download the PDF.</p>
+        </div>
+        <div class="api-control">
+          <label for="apiBase">Backend API</label>
+          <div class="api-input-row">
+            <input id="apiBase" type="url" spellcheck="false" value="http://127.0.0.1:8001" />
+            <button id="checkApiBtn" class="button button-secondary" type="button">Test</button>
+          </div>
+          <small id="apiStatus" class="api-status">Set this to the address where FastAPI is running.</small>
+        </div>
+      </header>
+
+      <section id="individual" class="report-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">LOOK UP A RECORD</p><h2>Individual reports</h2></div>
+          <p>Enter the exact ID from your records.</p>
+        </div>
+        <div class="report-grid">
+          <article class="report-card">
+            <div class="card-icon">CH</div>
+            <div class="card-content"><h3>Child profile</h3><p>Profile, parent details, vaccination information and next visit.</p>
+              <label for="childId">Beneficiary ID</label>
+              <input id="childId" placeholder="e.g. B001" autocomplete="off" />
+              <button class="button button-primary" data-report="child">Download child PDF</button>
+            </div>
+          </article>
+          <article class="report-card">
+            <div class="card-icon">MO</div>
+            <div class="card-content"><h3>Mother profile</h3><p>Pregnancy details, status and maternal vaccination information.</p>
+              <label for="motherId">Beneficiary ID</label>
+              <input id="motherId" placeholder="e.g. B001" autocomplete="off" />
+              <button class="button button-primary" data-report="mother">Download mother PDF</button>
+            </div>
+          </article>
+          <article class="report-card">
+            <div class="card-icon">HH</div>
+            <div class="card-content"><h3>Household consolidated profile</h3><p>Household, children, pregnancy records and visit history together.</p>
+              <label for="householdId">Household beneficiary ID</label>
+              <input id="householdId" placeholder="e.g. H001" autocomplete="off" />
+              <button class="button button-primary" data-report="household">Download household PDF</button>
+            </div>
+          </article>
+          <article class="report-card">
+            <div class="card-icon">VS</div>
+            <div class="card-content"><h3>Individual visit</h3><p>Complete details and flag information for one visit.</p>
+              <label for="visitId">Visit ID</label>
+              <input id="visitId" placeholder="e.g. V011" autocomplete="off" />
+              <button class="button button-primary" data-report="visit">Download visit PDF</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="registers" class="report-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">COMPLETE DATASETS</p><h2>Full registers</h2></div>
+          <p>Generate a PDF containing all records in a register.</p>
+        </div>
+        <div class="report-grid compact-grid">
+          <article class="report-card compact-card"><div class="card-icon">01</div><div class="card-content"><h3>Children register</h3><p>All child records.</p><button class="button button-primary" data-report="full-children">Download PDF</button></div></article>
+          <article class="report-card compact-card"><div class="card-icon">02</div><div class="card-content"><h3>Household register</h3><p>All household records.</p><button class="button button-primary" data-report="full-home_records">Download PDF</button></div></article>
+          <article class="report-card compact-card"><div class="card-icon">03</div><div class="card-content"><h3>Pregnancy register</h3><p>All pregnancy records.</p><button class="button button-primary" data-report="full-pregnancies">Download PDF</button></div></article>
+          <article class="report-card compact-card"><div class="card-icon">04</div><div class="card-content"><h3>Visits register</h3><p>All visit records.</p><button class="button button-primary" data-report="full-visits">Download PDF</button></div></article>
+        </div>
+      </section>
+
+      <section id="vaccination" class="report-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">IMMUNISATION TRACKING</p><h2>Vaccination reports</h2></div>
+          <p>View recorded, due and upcoming vaccinations.</p>
+        </div>
+        <div class="report-grid">
+          <article class="report-card compact-card"><div class="card-icon">CV</div><div class="card-content"><h3>Children vaccination report</h3><p>Vaccinations taken, due and next vaccination for children.</p><button class="button button-primary" data-report="child-vaccination">Download PDF</button></div></article>
+          <article class="report-card compact-card"><div class="card-icon">MV</div><div class="card-content"><h3>Mother vaccination report</h3><p>Maternal vaccinations taken, due and next vaccination.</p><button class="button button-primary" data-report="mother-vaccination">Download PDF</button></div></article>
+        </div>
+      </section>
+
+      <section id="special" class="report-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">FILTERED REPORTS</p><h2>Special reports</h2></div>
+          <p>Filter records by pregnancy status or visit flag.</p>
+        </div>
+        <div class="report-grid">
+          <article class="report-card">
+            <div class="card-icon">PS</div><div class="card-content">
+              <h3>Pregnancy status report</h3><p>Generate the pregnancy register for a selected status.</p>
+              <label for="pregnancyStatus">Status</label>
+              <select id="pregnancyStatuses">
+                <option value="ALL">ALL</option>
+                <option value="ACTIVE">ACTIVE</option>
+                <option value="COMPLETED">COMPLETED</option>
+                <option value="HIGH_RISK">HIGH_RISK</option>
+              </select>
+              <button class="button button-primary" data-report="pregnancy-status">Download PDF</button>
+            </div>
+          </article>
+          <article class="report-card">
+            <div class="card-icon">VF</div><div class="card-content">
+              <h3>Visit flag report</h3><p>Generate visits filtered by the assigned flag.</p>
+              <label for="visitFlag">Flag</label>
+              <select id="visitFlag">
+                <option value="ALL">ALL flags</option><option value="S">S</option><option value="HS">HS</option>
+                <option value="H">H</option><option value="HM">HM</option><option value="M">M</option>
+                <option value="LM">LM</option><option value="L">L</option><option value="N">N</option><option value="NONE">NONE</option>
+              </select>
+              <button class="button button-primary" data-report="visit-flag">Download PDF</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div id="notice" class="notice" role="status" aria-live="polite"></div>
+      <footer class="footer">ASHA Sakhi · PDF Report Center</footer>
+    </main>
+  </div>
+  <script src="pdf_app.js"></script>
+</body>
+</html>
